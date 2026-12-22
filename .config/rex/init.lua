@@ -1,0 +1,26 @@
+-- Rex config migrated from ~/.tmux.conf and Ghostty.
+
+-- tmux prefix ctrl+b: pass it through to programs that use it themselves.
+rex.bind("ctrl+b>ctrl+b", "pane.send_key", { key = "ctrl+b" })
+
+-- Repeat mode for tmux `bind -r` bindings: ctrl+b r enters, enter or escape leaves.
+rex.mode("repeat", { exclusive = true })
+rex.bind("ctrl+b>r", "client.mode.enter", { name = "repeat" })
+rex.bind("repeat/enter", "client.mode.exit")
+rex.bind("repeat/escape", "client.mode.exit")
+
+-- ~/.tmux.conf:9  bind -r k select-pane -U
+rex.bind("ctrl+b>k", "pane.focus", { direction = "up" })
+rex.bind("repeat/k", "pane.focus", { direction = "up" })
+
+-- ~/.tmux.conf:10 bind -r j select-pane -D
+rex.bind("ctrl+b>j", "pane.focus", { direction = "down" })
+rex.bind("repeat/j", "pane.focus", { direction = "down" })
+
+-- ~/.tmux.conf:11 bind -r h select-pane -L
+rex.bind("ctrl+b>h", "pane.focus", { direction = "left" })
+rex.bind("repeat/h", "pane.focus", { direction = "left" })
+
+-- ~/.tmux.conf:12 bind -r l select-pane -R
+rex.bind("ctrl+b>l", "pane.focus", { direction = "right" })
+rex.bind("repeat/l", "pane.focus", { direction = "right" })
