@@ -1,10 +1,11 @@
 {
   "enabledPlugins": {
-    "typescript-lsp@claude-plugins-official": true,
     "lua-lsp@claude-plugins-official": true,
-    "pyright-lsp@claude-plugins-official": true
+    "pyright-lsp@claude-plugins-official": true,
+    "typescript-lsp@claude-plugins-official": true
   },
   "feedbackSurveyRate": 0,
-  "tui": "fullscreen",
-  "theme": "auto"
+  "remoteControlAtStartup": true,
+  "theme": "auto",
+  "tui": "fullscreen"
 }
