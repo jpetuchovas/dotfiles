@@ -5,7 +5,7 @@
     "typescript-lsp@claude-plugins-official": true
   },
   "feedbackSurveyRate": 0,
-  "remoteControlAtStartup": true,
+  "tui": "fullscreen",
   "theme": "auto",
-  "tui": "fullscreen"
+  "remoteControlAtStartup": true
 }
