@@ -24,3 +24,21 @@ rex.bind("repeat/h", "pane.focus", { direction = "left" })
 -- ~/.tmux.conf:12 bind -r l select-pane -R
 rex.bind("ctrl+b>l", "pane.focus", { direction = "right" })
 rex.bind("repeat/l", "pane.focus", { direction = "right" })
+
+local lua = "/opt/homebrew/share/rex-workspaces/lua/"
+package.path = lua .. "?.lua;" .. lua .. "?/init.lua;" .. package.path
+
+local workspaces = require("rex-workspaces")
+workspaces.setup({
+  -- Full path: the Rex server's PATH doesn't include Homebrew.
+  bin = "/opt/homebrew/bin/rex-workspaces",
+  -- A directory that doesn't exist is skipped.
+  repos = [[for d in ~/Documents/repos ~/Dropbox/repos; do
+    if [ -d "$d" ]; then find -H "$d" -maxdepth 2 -name .git -prune | sed 's|/\.git$||'; fi
+  done]],
+})
+
+-- Pick a repository
+rex.bind("cmd+n", "workspaces_open_repo")
+-- New worktree tab with Claude
+rex.bind("ctrl+cmd+n", "workspaces_open")
