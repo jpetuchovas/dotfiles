@@ -30,7 +30,7 @@ package.path = lua .. "?.lua;" .. lua .. "?/init.lua;" .. package.path
 
 local workspaces = require("rex-workspaces")
 workspaces.setup({
-  -- Full path: the Rex server's PATH doesn't include Homebrew.
+  -- Full path: the server runs this itself, without a shell's PATH.
   bin = "/opt/homebrew/bin/rex-workspaces",
   -- A directory that doesn't exist is skipped.
   repos = [[for d in ~/Documents/repos ~/Dropbox/repos; do

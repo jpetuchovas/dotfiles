@@ -81,14 +81,6 @@ setopt PROMPT_SUBST
 PS1='%F{blue}%(5~|%-1~/.../%3~|%4~)%F{yellow}${git_branch}%F{red}${git_dirty}%F{#928374}$%f '
 PS2='%F{#928374}>%f '
 
-PATH="${HOME}/Dropbox/repos/scripts:${HOME}/bin:${PATH}"
-
-export HOMEBREW_NO_ANALYTICS=1
-# Homebrew setup on M1 MacBook.
-if [[ $(uname -m) == 'arm64' ]]; then
-  eval "$(/opt/homebrew/bin/brew shellenv)"
-fi
-
 # Make fzf respect .gitignore.
 export FZF_DEFAULT_COMMAND='fd -t f --strip-cwd-prefix'
 
