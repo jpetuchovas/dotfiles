@@ -19,4 +19,4 @@ if [[ $(uname -m) == 'arm64' ]]; then
   eval "$(/opt/homebrew/bin/brew shellenv)"
 fi
 
-export PATH="$PATH:$HOME/.local/bin:$HOME/go/bin:/Users/justinasp/Library/Application Support/Coursier/bin"
+export PATH="$PATH:$HOME/.local/bin:$HOME/go/bin:$HOME/Library/Application Support/Coursier/bin"
