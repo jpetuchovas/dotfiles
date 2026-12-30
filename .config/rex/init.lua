@@ -25,6 +25,14 @@ rex.bind("repeat/h", "pane.focus", { direction = "left" })
 rex.bind("ctrl+b>l", "pane.focus", { direction = "right" })
 rex.bind("repeat/l", "pane.focus", { direction = "right" })
 
+-- The agent's diff, opened over the tab and closed again with the key.
+-- The module is written by `rexiew install`.
+local rexiew = require("rexiew")
+rexiew.setup({
+  key = "shift+cmd+r",
+  placement = "overlay",
+})
+
 local lua = "/opt/homebrew/share/rex-workspaces/lua/"
 package.path = lua .. "?.lua;" .. lua .. "?/init.lua;" .. package.path
 
